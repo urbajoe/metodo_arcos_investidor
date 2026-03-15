@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Método ARCOS™ — Playbook Estratégico</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-dark: #8B6914;
+    --gold-light: #F5EDD3;
+    --dark: #0D0D0D;
+    --charcoal: #1A1A2E;
+    --cream: #FAF7F0;
+    --gray: #555;
+    --white: #fff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,26,46,0.97);
+    border-bottom: 2px solid var(--gold);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .nav-links { display: flex; gap: 1.6rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--charcoal);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 56px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+  .hero-ring {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    border: 1.5px solid rgba(201,168,76,0.3);
+  }
+  .hero-ring::before {
+    content: ''; position: absolute; inset: 40px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .hero-accent-bar {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 8px; background: var(--gold);
+  }
+  .hero-content {
+    position: relative; z-index: 2; max-width: 700px;
+    padding: 0 3rem 0 5rem;
+    animation: fadeUp .9s ease both;
+  }
+  .hero-label {
+    font-size: .7rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .8rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 9vw, 7rem);
+    font-weight: 700; color: var(--white);
+    line-height: .95; letter-spacing: -1px;
+  }
+  .hero-title sup { font-size: 2rem; color: var(--gold); vertical-align: super; }
+  .hero-line {
+    width: 120px; height: 3px; background: var(--gold);
+    margin: 1.4rem 0;
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.75);
+    font-weight: 300; line-height: 1.6;
+  }
+  .hero-sub strong { color: var(--gold); font-weight: 600; }
+  .hero-pillars {
+    display: flex; gap: .8rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .pillar-tag {
+    padding: .4rem 1rem; border: 1px solid var(--gold);
+    color: var(--gold); font-size: .7rem; letter-spacing: 2px;
+    text-transform: uppercase; border-radius: 2px;
+    transition: background .2s;
+  }
+  .pillar-tag:hover { background: rgba(201,168,76,0.15); }
+  .hero-cta {
+    margin-top: 2.4rem; display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: .8rem 2rem; background: var(--gold); color: var(--charcoal);
+    font-weight: 600; font-size: .85rem; letter-spacing: 1.5px;
+    text-transform: uppercase; border: none; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: opacity .2s; border-radius: 2px;
+  }
+  .btn-primary:hover { opacity: .85; }
+  .btn-outline {
+    padding: .8rem 2rem; background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8);
+    font-size: .85rem; letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: border-color .2s, color .2s; border-radius: 2px;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .section-label {
+    font-size: .68rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .5rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    color: var(--charcoal); line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-title::after {
+    content: ''; display: block; width: 60px; height: 3px;
+    background: var(--gold); margin-top: .8rem;
+  }
+  .section-intro {
+    font-size: 1rem; color: var(--gray); line-height: 1.7;
+    max-width: 620px; margin-bottom: 3rem;
+  }
+
+  /* ── PROBLEMA ── */
+  #problema { background: var(--charcoal); }
+  #problema .section-title { color: var(--white); }
+  #problema .section-intro { color: rgba(255,255,255,0.6); }
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+  }
+  .problem-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-top: 3px solid var(--gold);
+    padding: 1.8rem; border-radius: 2px;
+    transition: border-color .2s, transform .2s;
+  }
+  .problem-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .problem-icon { font-size: 2rem; margin-bottom: .8rem; }
+  .problem-card h3 { color: var(--gold); font-size: .95rem; font-weight: 600; margin-bottom: .5rem; }
+  .problem-card p { color: rgba(255,255,255,0.6); font-size: .88rem; line-height: 1.6; }
+
+  /* ── SOLUÇÃO / PILARES ── */
+  #solucao { background: var(--cream); }
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.2rem;
+  }
+  .pillar-card {
+    background: var(--white); border-left: 4px solid var(--gold);
+    padding: 1.6rem; border-radius: 2px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .pillar-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+  .pillar-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 700; color: var(--gold);
+    line-height: 1; margin-bottom: .3rem;
+  }
+  .pillar-card h3 { font-size: .9rem; font-weight: 600; color: var(--charcoal); margin-bottom: .4rem; }
+  .pillar-card p { font-size: .82rem; color: var(--gray); line-height: 1.5; }
+
+  /* ── 3 PRODUTOS ── */
+  #produtos { background: var(--charcoal); }
+  #produtos .section-title { color: var(--white); }
+  #produtos .section-intro { color: rgba(255,255,255,0.55); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .product-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem 2rem; border-radius: 2px;
+    cursor: pointer; transition: all .3s; position: relative; overflow: hidden;
+  }
+  .product-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+  .product-badge {
+    font-size: .65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); background: rgba(201,168,76,0.1);
+    padding: .25rem .75rem; border-radius: 20px; display: inline-block;
+    margin-bottom: 1.2rem;
+  }
+  .product-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--white); margin-bottom: .8rem; font-weight: 700;
+  }
+  .product-card p { font-size: .87rem; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 1.4rem; }
+  .product-price {
+    font-size: 1.4rem; font-weight: 700; color: var(--gold);
+  }
+  .product-features { margin-top: 1.2rem; }
+  .product-features li {
+    list-style: none; font-size: .82rem; color: rgba(255,255,255,0.55);
+    padding: .3rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .product-features li::before { content: '▸'; color: var(--gold); font-size: .7rem; }
+
+  /* ── RECEITA ── */
+  #receita { background: var(--gold-light); }
+  .revenue-table {
+    width: 100%; border-collapse: collapse; margin-top: 1rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border-radius: 4px; overflow: hidden;
+  }
+  .revenue-table th {
+    background: var(--charcoal); color: var(--gold);
+    font-size: .78rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 1rem 1.2rem; text-align: left;
+  }
+  .revenue-table td {
+    padding: .9rem 1.2rem; font-size: .88rem; color: var(--dark);
+  }
+  .revenue-table tr:nth-child(odd) td { background: var(--cream); }
+  .revenue-table tr:nth-child(even) td { background: var(--white); }
+  .revenue-table .total td {
+    background: var(--gold) !important; color: var(--charcoal);
+    font-weight: 700; font-size: 1rem;
+  }
+  .revenue-table td.amount { font-weight: 600; color: var(--gold-dark); }
+
+  /* ── EXPANSÃO ── */
+  #expansao { background: var(--white); }
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 2.5rem;
+    animation: fadeUp .6s ease both;
+  }
+  .timeline-dot {
+    position: absolute; left: -2.5rem; top: 4px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--gold); border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-phase {
+    font-size: .65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .3rem;
+  }
+  .timeline-item h3 { font-size: 1.1rem; font-weight: 600; color: var(--charcoal); margin-bottom: .5rem; }
+  .timeline-item p { font-size: .88rem; color: var(--gray); line-height: 1.6; }
+  .timeline-time {
+    display: inline-block; margin-top: .5rem; padding: .2rem .8rem;
+    background: var(--gold-light); color: var(--gold-dark);
+    font-size: .75rem; font-weight: 600; border-radius: 20px;
+  }
+
+  /* ── INVESTIMENTO ── */
+  #investimento { background: var(--charcoal); }
+  #investimento .section-title { color: var(--white); }
+  #investimento .section-intro { color: rgba(255,255,255,0.55); }
+  .inv-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+  @media (max-width: 700px) { .inv-grid { grid-template-columns: 1fr; } }
+  .inv-table { width: 100%; border-collapse: collapse; }
+  .inv-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .inv-table td { padding: .9rem 1rem; font-size: .88rem; color: rgba(255,255,255,0.7); }
+  .inv-table td:last-child { text-align: right; font-weight: 600; color: var(--gold); }
+  .inv-table .total td {
+    color: var(--charcoal); background: var(--gold);
+    font-weight: 700; font-size: 1.05rem;
+  }
+  .inv-highlight {
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25);
+    border-left: 4px solid var(--gold); padding: 2rem; border-radius: 2px;
+  }
+  .inv-highlight h3 { color: var(--gold); margin-bottom: 1rem; font-size: 1rem; }
+  .inv-highlight p { color: rgba(255,255,255,0.65); font-size: .88rem; line-height: 1.7; }
+  .inv-big { font-size: 2.8rem; font-weight: 700; color: var(--gold); margin: .5rem 0; }
+
+  /* ── CLOSING QUOTE ── */
+  #closing {
+    background: var(--cream); text-align: center; padding: 100px 2rem;
+  }
+  .closing-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-style: italic; color: var(--charcoal);
+    max-width: 700px; margin: 0 auto 1rem;
+    line-height: 1.4;
+  }
+  .closing-sub {
+    font-size: 1rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.35);
+    text-align: center; padding: 2rem; font-size: .78rem; letter-spacing: 1px;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    color: rgba(255,255,255,0.3); font-size: .7rem; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .scroll-arrow {
+    width: 20px; height: 20px; border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold); transform: rotate(45deg);
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(6px); }
+  }
+
+  /* responsive */
+  @media (max-width: 600px) {
+    .hero-content { padding: 0 1.5rem 0 2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">ARCOS™</div>
+  <div class="nav-links">
+    <a href="#problema">Problema</a>
+    <a href="#solucao">Solução</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#receita">Receita</a>
+    <a href="#expansao">Expansão</a>
+    <a href="#investimento">Investimento</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-accent-bar"></div>
+  <div class="hero-content">
+    <p class="hero-label">Sistema Escalável de Formação Musical</p>
+    <h1 class="hero-title">ARCOS<sup>™</sup></h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">
+      Playbook Estratégico · <strong>Produto · Marca · Sistema · Ativo Empresarial</strong>
+    </p>
+    <p class="hero-sub" style="margin-top:.6rem; font-size:.9rem;">
+      Como transformar aulas de violão em um negócio estruturado, previsível e licenciável.
+    </p>
+    <div class="hero-pillars">
+      <span class="pillar-tag">Estrutura</span>
+      <span class="pillar-tag">Progressão</span>
+      <span class="pillar-tag">Avaliação</span>
+      <span class="pillar-tag">Escalabilidade</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#produtos" class="btn-primary">Ver os 3 Produtos</a>
+      <a href="#investimento" class="btn-outline">Para Investidores</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="container">
+    <p class="section-label reveal">01 · O Problema</p>
+    <h2 class="section-title reveal">O Mercado Musical<br>sem Estrutura</h2>
+    <p class="section-intro reveal">
+      O ensino musical informal gera consequências diretas na retenção de alunos
+      e na sustentabilidade financeira do professor. O problema não é falta de talento —
+      é falta de sistema.
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="problem-icon">📉</div>
+        <h3>Alta Evasão de Alunos</h3>
+        <p>Sem progressão visível, o aluno não percebe evolução e abandona em 3–4 meses.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">⏱️</div>
+        <h3>Dependência da Hora-Aula</h3>
+        <p>Receita diretamente ligada ao tempo. Impossível escalar sem método e produtos digitais.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">🗂️</div>
+        <h3>Aulas Desorganizadas</h3>
+        <p>Cada professor reinventa a roda. Sem método documentado, não há como garantir qualidade.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">🔁</div>
+        <h3>Falta de Padronização</h3>
+        <p>Sem manual operacional, o negócio não pode ser replicado, franqueado ou licenciado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div class="container">
+    <p class="section-label reveal">02 · A Solução</p>
+    <h2 class="section-title reveal">Os 5 Pilares<br>do Método ARCOS™</h2>
+    <p class="section-intro reveal">
+      Cada letra representa um pilar que transforma o ensino informal em um sistema
+      de negócios estruturado, auditável e escalável.
+    </p>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <div class="pillar-letter">A</div>
+        <h3>Arquitetura Pedagógica</h3>
+        <p>Progressão clara por níveis trimestrais com objetivos mensuráveis.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-letter">R</div>
+        <h3>Repertório Estratégico</h3>
+        <p>Banco de músicas classificadas por dificuldade e objetivo pedagógico.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-letter">C</div>
+        <h3>Ciclo de Avaliação</h3>
+        <p>Avaliação trimestral com feedback estruturado e certificação de nível.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-letter">O</div>
+        <h3>Operação Escalável</h3>
+        <p>Processos, contratos e KPIs documentados para replicação e licenciamento.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-letter">S</div>
+        <h3>Sistema de Receita</h3>
+        <p>Escada de valor: mensalidade → curso online → workshop → licença.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PRODUTOS -->
+<section id="produtos">
+  <div class="container">
+    <p class="section-label reveal">03 · Os 3 Produtos</p>
+    <h2 class="section-title reveal" style="color:#fff;">Estratégia em<br>Três Camadas</h2>
+    <p class="section-intro reveal">
+      Investidor não investe em aula. Investe em método replicável, modelo escalável
+      e receita previsível. Cada produto serve um propósito estratégico distinto.
+    </p>
+    <div class="products-grid">
+      <!-- Light -->
+      <div class="product-card reveal">
+        <span class="product-badge">Versão 01 · Produto Digital</span>
+        <h3>Light</h3>
+        <p>Para professores, autônomos e pequenas escolas que querem sair do improviso pedagógico.</p>
+        <div class="product-price">R$ 97 — R$ 297</div>
+        <ul class="product-features">
+          <li>80–100 páginas diagramadas</li>
+          <li>6 módulos pedagógicos completos</li>
+          <li>Modelos editáveis de contrato</li>
+          <li>Planilha financeira + Checklist</li>
+          <li>Cronograma trimestral</li>
+        </ul>
+      </div>
+      <!-- Corporativa -->
+      <div class="product-card reveal" style="border-color: rgba(201,168,76,0.5);">
+        <span class="product-badge" style="background:rgba(201,168,76,0.2);">Versão 02 · Pitch Book</span>
+        <h3>Corporativa</h3>
+        <p>Documento de captação profissional para investidores, sócios e parceiros estratégicos.</p>
+        <div class="product-price" style="font-size:1rem; color:rgba(201,168,76,0.7);">Instrumento de captação</div>
+        <ul class="product-features">
+          <li>Problema + Solução estruturados</li>
+          <li>Projeção financeira detalhada</li>
+          <li>Plano de expansão por fase</li>
+          <li>Pedido de investimento formal</li>
+          <li>Vantagem competitiva documentada</li>
+        </ul>
+      </div>
+      <!-- Premium -->
+      <div class="product-card reveal">
+        <span class="product-badge">Versão 03 · Manual Operacional</span>
+        <h3>Premium</h3>
+        <p>DNA oficial do negócio. Garante qualidade, consistência e viabiliza expansão via licenciamento.</p>
+        <div class="product-price" style="font-size:1rem; color:rgba(201,168,76,0.7);">Uso interno e licenciados</div>
+        <ul class="product-features">
+          <li>150–250 páginas</li>
+          <li>Filosofia e fundamentos</li>
+          <li>Operação administrativa completa</li>
+          <li>Estratégia de marketing</li>
+          <li>Protocolo de licenciamento</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECEITA -->
+<section id="receita">
+  <div class="container">
+    <p class="section-label reveal">07 · Modelo de Receita</p>
+    <h2 class="section-title reveal">Receita Previsível<br>&amp; Escalável</h2>
+    <p class="section-intro reveal">
+      Múltiplas fontes de receita combinadas eliminam a dependência da hora-aula
+      e criam um negócio resiliente.
+    </p>
+    <table class="revenue-table reveal">
+      <thead>
+        <tr>
+          <th>Fonte de Receita</th>
+          <th>Unidade</th>
+          <th>Ticket Médio</th>
+          <th>Projeção</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mensalidades (fase inicial)</td>
+          <td>50 alunos</td>
+          <td>R$ 300</td>
+          <td class="amount">R$ 15.000 / mês</td>
+        </tr>
+        <tr>
+          <td>Mensalidades (meta 12 meses)</td>
+          <td>100 alunos</td>
+          <td>R$ 300</td>
+          <td class="amount">R$ 30.000 / mês</td>
+        </tr>
+        <tr>
+          <td>Produto Digital Light</td>
+          <td>100 vendas / mês</td>
+          <td>R$ 197</td>
+          <td class="amount">R$ 19.700 / mês</td>
+        </tr>
+        <tr>
+          <td>Workshop Presencial</td>
+          <td>20 vagas / trim.</td>
+          <td>R$ 350</td>
+          <td class="amount">R$ 7.000 / trim.</td>
+        </tr>
+        <tr>
+          <td>Formação de Professores</td>
+          <td>10 alunos / ciclo</td>
+          <td>R$ 1.200</td>
+          <td class="amount">R$ 12.000 / ciclo</td>
+        </tr>
+        <tr>
+          <td>Licenciamento do Método</td>
+          <td>5 licenças / ano</td>
+          <td>R$ 3.000 / ano</td>
+          <td class="amount">R$ 15.000 / ano</td>
+        </tr>
+        <tr class="total">
+          <td colspan="3">Potencial Combinado (18–24 meses)</td>
+          <td>+ R$ 50.000 / mês</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EXPANSÃO -->
+<section id="expansao">
+  <div class="container">
+    <p class="section-label reveal">08 · Plano de Expansão</p>
+    <h2 class="section-title reveal">Roadmap<br>Estratégico</h2>
+    <p class="section-intro reveal">
+      Crescimento em 4 fases claras, cada uma com objetivos, entregas e horizonte de tempo definidos.
+    </p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 1 · Base</div>
+        <h3>Consolidar o Polo Físico + Lançar Produto Digital</h3>
+        <p>Estruturar a operação em Itabirito. Lançar versão Light e construir base de autoridade digital.</p>
+        <span class="timeline-time">0 – 6 meses</span>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 2 · Digital</div>
+        <h3>Plataforma EAD + Cursos Online</h3>
+        <p>MVP da plataforma EAD, produção de cursos online, primeiros workshops e lista de e-mail.</p>
+        <span class="timeline-time">6 – 12 meses</span>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 3 · Licenciamento</div>
+        <h3>Formação de Professores Certificados</h3>
+        <p>Programa de certificação para professores. Primeiras licenças do método em outras cidades.</p>
+        <span class="timeline-time">12 – 24 meses</span>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Fase 4 · Escala</div>
+        <h3>Rede de Polos Licenciados + SaaS</h3>
+        <p>Rede nacional de polos. Plataforma SaaS para gestão escolar. Método ARCOS™ como padrão de mercado.</p>
+        <span class="timeline-time">24 – 36 meses</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section id="investimento">
+  <div class="container">
+    <p class="section-label reveal">09 · Investimento</p>
+    <h2 class="section-title reveal" style="color:#fff;">Pedido de<br>Investimento</h2>
+    <p class="section-intro reveal">
+      Capital alocado para transformar o Método ARCOS™ de operação local em sistema
+      escalável com ativos digitais proprietários.
+    </p>
+    <div class="inv-grid reveal">
+      <table class="inv-table">
+        <tr><td>Produção PDF Light + bônus</td><td>R$ 3.000</td></tr>
+        <tr><td>Plataforma EAD (MVP)</td><td>R$ 15.000</td></tr>
+        <tr><td>Marketing de lançamento</td><td>R$ 8.000</td></tr>
+        <tr><td>Infraestrutura física</td><td>R$ 12.000</td></tr>
+        <tr><td>Produção de vídeos e conteúdo</td><td>R$ 5.000</td></tr>
+        <tr><td>Capital de giro (6 meses)</td><td>R$ 7.000</td></tr>
+        <tr class="total"><td>TOTAL</td><td>R$ 50.000</td></tr>
+      </table>
+      <div class="inv-highlight">
+        <h3>Retorno Estimado</h3>
+        <div class="inv-big">R$ 50k/mês</div>
+        <p>
+          Potencial de receita combinada em <strong style="color:var(--gold)">18–24 meses</strong>
+          com 100 alunos + produto digital + formação de professores.
+        </p>
+        <p style="margin-top:1rem;">
+          O investidor pode entrar como <strong style="color:var(--gold)">sócio minoritário</strong>
+          ou <strong style="color:var(--gold)">parceiro com royalties</strong> sobre o licenciamento.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="closing-quote reveal">
+    "Investidor não investe em aula.<br>Investe em método."
+  </div>
+  <p class="closing-sub reveal" style="margin-top:1.5rem;">
+    O Método ARCOS™ é o método.
+  </p>
+  <div style="margin-top:2.5rem;" class="reveal">
+    <a href="#home" class="btn-primary">↑ Voltar ao topo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Método ARCOS™</span> · Playbook Estratégico · Sistema Escalável de Formação Musical
+  <br><span style="opacity:.5; font-size:.7rem; margin-top:.4rem; display:block;">
+    Polo Itabirito · Plataforma EAD · Licenciamento Nacional
+  </span>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Stagger children inside grids
+  document.querySelectorAll('.problem-grid, .pillars-grid, .products-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+</script>
+</body>
+</html>
